@@ -4,13 +4,15 @@ metadata:
   annotations:
     ag-owner: ag-model:899a5b4df5404a8c970cd340d0273a96
     ai-grid/clusters: inf-dec1
-    ai-grid/version: "1"
+    ai-grid/version: "2"
   labels:
     ai-grid/model: smallm
     app.kubernetes.io/managed-by: ai-grid-provider-backend
   name: smallm
   namespace: ai-grid-internal-models
 spec:
+  baseRefs:
+  - name: v3-6-0-kserve-config-llm-template-cpu
   model:
     name: smallm
     uri: hf://HuggingFaceTB/SmolLM2-135M-Instruct
