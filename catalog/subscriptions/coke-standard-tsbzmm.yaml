@@ -3,7 +3,7 @@ kind: MaaSSubscription
 metadata:
   annotations:
     ag-owner: ag-subscription:b17c8819849e426ba0220c7b4a263c37
-    ai-grid/version: "2"
+    ai-grid/version: "3"
     maas.opendatahub.io/retain-api-keys-on-delete: "true"
   name: coke-standard-tsbzmm
   namespace: models-as-a-service
@@ -14,6 +14,8 @@ spec:
     tokenRateLimits:
     - limit: 100
       window: 1m
+    - limit: 1000
+      window: 2m
   organization:
     id: 10e16cec-81db-4dd8-98b0-864cd6cf9429
   owner:
