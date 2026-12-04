@@ -1,0 +1,45 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSSubscription
+metadata:
+  annotations:
+    ag-owner: ag-subscription:c6106410e08440a8ac3d6fab8a23daf8
+    ai-grid/create-request-fingerprint-sha256: 98b14791ada49dabbd06915fe0985428efb4e19514f4ac8d80d5c8a3b241f8a4
+    ai-grid/create-request-token-sha256: 2f040ae08f60b81fe1b09681b70cd453567a229b7265cd70ce21b9af5dd4707f
+    ai-grid/version: "1"
+    maas.opendatahub.io/retain-api-keys-on-delete: "true"
+    openshift.io/display-name: pepsi-std
+  name: pepsi-std-rgosrl
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: small
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 200
+      window: 1m
+  organization:
+    id: cdea15af-c244-4d09-ac7a-a4b5b5e174e0
+  owner:
+    groups:
+    - name: cdea15af-c244-4d09-ac7a-a4b5b5e174e0/users
+    users: []
+  priority: 0
+---
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSAuthPolicy
+metadata:
+  annotations:
+    openshift.io/display-name: pepsi-std
+  labels:
+    ai-grid/subscription: pepsi-std-rgosrl
+    app.kubernetes.io/managed-by: ai-grid-provider-backend
+  name: pepsi-std-rgosrl-policy
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: small
+    namespace: models-as-a-service
+  subjects:
+    groups:
+    - name: cdea15af-c244-4d09-ac7a-a4b5b5e174e0/users
+    users: []
