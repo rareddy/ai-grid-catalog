@@ -2,8 +2,8 @@ apiVersion: serving.kserve.io/v1alpha2
 kind: LLMInferenceService
 metadata:
   annotations:
-    ai-grid/clusters: inf-dec7
-    ai-grid/version: "2"
+    ai-grid/clusters: inf-dec1,inf-dec7
+    ai-grid/version: "3"
     openshift.io/display-name: small-dec7
   labels:
     ai-grid/model: small-dec7
