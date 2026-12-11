@@ -5,7 +5,7 @@ metadata:
     ag-owner: ag-subscription:5044baadc1e9481db2dac8428ef50f54
     ai-grid/create-request-fingerprint-sha256: 3048453ce3f7a645f6b40076ad74357bc6573995a07efcb1647daea236f46c88
     ai-grid/create-request-token-sha256: d07662c108d18da564563c3bfde892386ce64c1fb31c5f5c627844afa35b476c
-    ai-grid/version: "7"
+    ai-grid/version: "8"
     maas.opendatahub.io/retain-api-keys-on-delete: "true"
     openshift.io/display-name: coke-std-small
   name: coke-std-small-sod02g
@@ -20,7 +20,7 @@ spec:
   - name: small-dec7
     namespace: models-as-a-service
     tokenRateLimits:
-    - limit: 1000
+    - limit: 1000000
       window: 1h
   organization:
     id: 10e16cec-81db-4dd8-98b0-864cd6cf9429
