@@ -1,0 +1,45 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSSubscription
+metadata:
+  annotations:
+    ag-owner: ag-subscription:605e3192372e4fbba5d0bc1dd6c13bac
+    ai-grid/create-request-fingerprint-sha256: 8f0593180a5a3a8f53f0500944e08703ca27f599b214b994238b121a9c4c5cd2
+    ai-grid/create-request-token-sha256: ff9f13aa971b8cbaedaa0c88ad3a363824c3c9e2554c7ddd1c756227b75caa4a
+    ai-grid/version: "1"
+    maas.opendatahub.io/retain-api-keys-on-delete: "true"
+    openshift.io/display-name: qe-rs05-19946
+  name: qe-rs05-19946-q2f9fe
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: small-dec7
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 400
+      window: 1h
+  organization:
+    id: 10e16cec-81db-4dd8-98b0-864cd6cf9429
+  owner:
+    groups:
+    - name: 10e16cec-81db-4dd8-98b0-864cd6cf9429/users
+    users: []
+  priority: 0
+---
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSAuthPolicy
+metadata:
+  annotations:
+    openshift.io/display-name: qe-rs05-19946
+  labels:
+    ai-grid/subscription: qe-rs05-19946-q2f9fe
+    app.kubernetes.io/managed-by: ai-grid-provider-backend
+  name: qe-rs05-19946-q2f9fe-policy
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: small-dec7
+    namespace: models-as-a-service
+  subjects:
+    groups:
+    - name: 10e16cec-81db-4dd8-98b0-864cd6cf9429/users
+    users: []
